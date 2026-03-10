@@ -1,0 +1,124 @@
+/* --- GENEL AYARLAR --- */
+html { scroll-behavior: smooth; }
+* { margin:0; padding:0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7fa; color: #333; line-height: 1.6; }
+.container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+/* --- NAVİGASYON --- */
+nav { background: #ffffff; padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top:0; z-index: 1000; }
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 800; text-decoration: none; display: flex; gap: 8px; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { text-decoration: none; color: #444 !important; margin-left: 25px; font-weight: 600; transition: 0.3s; }
+.nav-links li a:hover { color: #b21f1f !important; }
+
+/* --- HERO BÖLÜMÜ (ARKA PLAN OYNASIN) --- */
+@keyframes heroGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.hero {
+    height: 85vh;
+    background: linear-gradient(-45deg, #000000, #050a18, #0a1128, #000000);
+    background-size: 400% 400%;
+    animation: heroGradient 10s ease infinite;
+    position: relative;
+    overflow: visible !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- SABİT VİP CAM KUTU (HİÇBİR ŞEKİLDE OYNAMAZ) --- */
+.hero-glass-box {
+    background: rgba(255, 255, 255, 0.96) !important; 
+    backdrop-filter: blur(25px);
+    border-radius: 35px; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 780px !important; 
+    padding: 60px 40px !important; 
+    z-index: 2;
+    position: relative;
+    /* Sabitleme */
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Panel Üzerindeki İnce Çerçeve */
+.hero-glass-box::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(26, 42, 108, 0.2); 
+    border-radius: 25px;
+    pointer-events: none;
+}
+
+/* --- SABİT FOTOĞRAF DAİRELERİ --- */
+.photo-circle {
+    position: absolute;
+    width: 240px; 
+    height: 240px;
+    background: white;
+    border-radius: 50%;
+    border: 5px solid #b21f1f;
+    box-shadow: 0 15px 45px rgba(26, 42, 108, 0.3);
+    z-index: 20; 
+    overflow: hidden;
+    transition: none !important;
+    transform: none !important;
+}
+.left-bottom-circle { left: 50%; margin-left: -520px; top: 2%; }
+.right-top-circle { right: 50%; margin-right: -520px; top: 48%; }
+.photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- YAZI VE BUTON RENKLERİ --- */
+.navy-text { color: #1a2a6c !important; text-decoration: none !important; }
+.red-text { color: #b21f1f !important; text-decoration: none !important; }
+.hero-subtitle { display: block; font-size: 1.1rem; color: #555; letter-spacing: 5px; margin-bottom: 10px; font-weight: 600; }
+.hero-main-title { font-size: 4rem; font-weight: 900; margin-bottom: 15px; }
+.btn { background: #b21f1f; color: white !important; padding: 16px 45px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block; margin-top: 25px; transition: 0.3s; border: none; }
+.btn:hover { background: #1a2a6c; transform: translateY(-3px); }
+
+/* --- KARTLAR (İÇERİDEN ÇERÇEVELİ) --- */
+.services, .corporate-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+    margin-top: 40px; 
+}
+.service-card, .corp-card { 
+    background: white; 
+    padding: 40px; 
+    border-radius: 30px; 
+    text-align: center;
+    border: 1px solid rgba(26, 42, 108, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05), inset 0 0 0 10px white, inset 0 0 0 11px rgba(26, 42, 108, 0.15);
+    transition: 0.3s;
+}
+.service-card i, .card-icon-box i { font-size: 50px; color: #b21f1f; margin-bottom: 20px; }
+.btn-sm { display: inline-block; margin-top: 15px; color: #1a2a6c; font-weight: bold; text-decoration: none; border-bottom: 2px solid #b21f1f; }
+
+/* --- İSTATİSTİKLER --- */
+.stats-section { padding: 80px 0; background: #f4f7fa; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+.stat-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.stat-number { font-size: 2.5rem; font-weight: 800; color: #1a2a6c; margin: 10px 0; }
+
+/* --- İLETİŞİM --- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+.contact-info p { margin-bottom: 15px; font-size: 1.1rem; }
+.contact-info i { color: #b21f1f; margin-right: 10px; }
+
+/* --- WHATSAPP VE MOBİL --- */
+.smile-wp { position: fixed; bottom: 30px; left: 30px; background: #25d366; color: white; padding: 14px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; z-index: 2000; }
+
+@media (max-width: 1250px) { .photo-circle { display: none; } }
+@media (max-width: 768px) {
+    .stats-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-main-title { font-size: 2.5rem; }
+    .navbar { flex-direction: column; gap: 15px; }
+}
